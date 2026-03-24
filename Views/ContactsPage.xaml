@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ContactManagerApp.Models"
+             xmlns:viewModels="clr-namespace:ContactManagerApp.ViewModels"
+             x:Class="ContactManagerApp.Views.ContactsPage"
+             x:DataType="viewModels:ContactsViewModel"
+             Title="Contacts">
+
+    <VerticalStackLayout Padding="16" Spacing="16">
+        <Button Text="Add Another Contact"
+                Command="{Binding AddContactCommand}" />
+
+        <CollectionView ItemsSource="{Binding Contacts}"
+                        SelectedItem="{Binding SelectedContact, Mode=TwoWay}"
+                        SelectionMode="Single">
+            <CollectionView.EmptyView>
+                <Label Text="No contacts added yet."
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ContactItem">
+                    <Frame Margin="0,0,0,12"
+                           Padding="16"
+                           BorderColor="#D0D7DE">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Name}"
+                                   FontAttributes="Bold"
+                                   FontSize="18" />
+                            <Label Text="{Binding Email}"
+                                   TextColor="#5F6C7B" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

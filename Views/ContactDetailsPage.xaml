@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ContactManagerApp.ViewModels"
+             x:Class="ContactManagerApp.Views.ContactDetailsPage"
+             x:DataType="viewModels:ContactDetailsViewModel"
+             Title="Contact Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Entry Placeholder="Name"
+                   Text="{Binding Name}"
+                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBooleanConverter}}" />
+
+            <Entry Placeholder="Email"
+                   Keyboard="Email"
+                   Text="{Binding Email}"
+                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBooleanConverter}}" />
+
+            <Entry Placeholder="Phone Number"
+                   Keyboard="Telephone"
+                   Text="{Binding PhoneNumber}"
+                   IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBooleanConverter}}" />
+
+            <Editor Placeholder="Description"
+                    AutoSize="TextChanges"
+                    HeightRequest="120"
+                    Text="{Binding Description}"
+                    IsReadOnly="{Binding IsEditing, Converter={StaticResource InverseBooleanConverter}}" />
+
+            <Button Text="Edit"
+                    Command="{Binding EditCommand}"
+                    IsVisible="{Binding IsEditing, Converter={StaticResource InverseBooleanConverter}}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}"
+                    IsVisible="{Binding IsEditing}" />
+
+            <Button Text="Back"
+                    Command="{Binding BackCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

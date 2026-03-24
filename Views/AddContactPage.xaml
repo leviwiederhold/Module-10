@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ContactManagerApp.ViewModels"
+             x:Class="ContactManagerApp.Views.AddContactPage"
+             x:DataType="viewModels:AddContactViewModel"
+             Title="Add Contact">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="16">
+            <Label Text="New Contact"
+                   Style="{StaticResource Headline}" />
+
+            <Entry Placeholder="Name"
+                   Text="{Binding Name}" />
+
+            <Entry Placeholder="Email"
+                   Keyboard="Email"
+                   Text="{Binding Email}" />
+
+            <Entry Placeholder="Phone Number"
+                   Keyboard="Telephone"
+                   Text="{Binding PhoneNumber}" />
+
+            <Editor Placeholder="Description"
+                    AutoSize="TextChanges"
+                    HeightRequest="120"
+                    Text="{Binding Description}" />
+
+            <Label Text="{Binding ValidationMessage}"
+                   TextColor="Red"
+                   IsVisible="{Binding ValidationMessage, Converter={StaticResource StringNotEmptyConverter}}" />
+
+            <Button Text="Save"
+                    Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
